@@ -175,7 +175,8 @@ class ParseRequest(BaseModel):
     input: str
 
 
-@app.get("/api/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
+@app.api_route("/api/health", methods=["GET", "HEAD"])
 async def health() -> dict[str, str]:
     return {"status": "ok"}
 
@@ -419,6 +420,9 @@ async def sitemap_xml(request: Request) -> Response:
         ("/", "daily", "1.0"),
         ("/tai-nhac-mp3-douyin", "weekly", "0.9"),
         ("/tai-anh-douyin", "weekly", "0.9"),
+        ("/tai-video-douyin-tren-iphone", "weekly", "0.85"),
+        ("/tai-video-douyin-tren-may-tinh", "weekly", "0.85"),
+        ("/cach-lay-link-douyin", "weekly", "0.85"),
         ("/privacy", "monthly", "0.4"),
         ("/terms", "monthly", "0.4"),
         ("/dmca", "monthly", "0.4"),
@@ -444,7 +448,7 @@ async def sitemap_xml(request: Request) -> Response:
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 async def serve_index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
 
@@ -454,14 +458,29 @@ async def serve_favicon() -> FileResponse:
     return FileResponse(STATIC_DIR / "favicon.svg", media_type="image/svg+xml")
 
 
-@app.get("/tai-nhac-mp3-douyin")
+@app.api_route("/tai-nhac-mp3-douyin", methods=["GET", "HEAD"])
 async def serve_mp3_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "tai-nhac-mp3-douyin.html")
 
 
-@app.get("/tai-anh-douyin")
+@app.api_route("/tai-anh-douyin", methods=["GET", "HEAD"])
 async def serve_photo_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "tai-anh-douyin.html")
+
+
+@app.api_route("/tai-video-douyin-tren-iphone", methods=["GET", "HEAD"])
+async def serve_iphone_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "tai-video-douyin-tren-iphone.html")
+
+
+@app.api_route("/tai-video-douyin-tren-may-tinh", methods=["GET", "HEAD"])
+async def serve_pc_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "tai-video-douyin-tren-may-tinh.html")
+
+
+@app.api_route("/cach-lay-link-douyin", methods=["GET", "HEAD"])
+async def serve_copy_link_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "cach-lay-link-douyin.html")
 
 
 @app.get("/privacy")
