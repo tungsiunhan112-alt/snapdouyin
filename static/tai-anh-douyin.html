@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tải Ảnh Douyin Không Logo — Lưu Album Slideshow HD &amp; ZIP | SnapDouyin</title>
+  <meta
+    name="description"
+    content="Tải ảnh Douyin (抖音) không logo độ phân giải gốc HD miễn phí. Hỗ trợ tải bài đăng nhiều ảnh Slideshow (Note), lưu từng ảnh hoặc tải trọn bộ 1 click bằng file ZIP."
+  />
+  <meta
+    name="keywords"
+    content="tải ảnh douyin không logo, tải slideshow douyin, download ảnh douyin hd, lưu album ảnh douyin, snapdouyin photo"
+  />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1d63ff" />
+  <link rel="canonical" href="https://snapdouyin.vn/tai-anh-douyin" />
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="SnapDouyin" />
+  <meta property="og:url" content="https://snapdouyin.vn/tai-anh-douyin" />
+  <meta property="og:title" content="Tải Ảnh &amp; Album Slideshow Douyin Không Logo HD — SnapDouyin" />
+  <meta property="og:description" content="Lưu toàn bộ ảnh gốc sắc nét không dính logo ID từ bài đăng Douyin Note/Slideshow, hỗ trợ tải trọn bộ file ZIP." />
+  <meta property="og:image" content="https://snapdouyin.vn/static/og-image.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="SnapDouyin Trang chủ">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" />
+          </svg>
+        </span>
+        <span class="brand-text">Snap<strong>Douyin</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="/">Tải Video MP4</a>
+        <a href="/tai-nhac-mp3-douyin">Tải nhạc MP3</a>
+        <a href="/tai-anh-douyin">Tải ảnh Douyin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-badge">Douyin Photo &amp; Slideshow · Ảnh gốc HD không watermark</div>
+        <h1>Tải Ảnh &amp; Album Slideshow Douyin Không Logo</h1>
+        <p class="hero-subtitle">
+          Xem trước toàn bộ ảnh độ phân giải gốc trong bài đăng Douyin Note/Slideshow — tải từng ảnh lẻ hoặc nén trọn bộ thành 1 file ZIP.
+        </p>
+
+        <form id="download-form" class="search-box" novalidate>
+          <div class="input-wrapper">
+            <input
+              id="douyin-input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Dán link bài đăng ảnh Douyin (VD: https://v.douyin.com/... hoặc douyin.com/note/...)"
+              aria-label="Nhập liên kết bài đăng ảnh Douyin"
+            />
+            <button type="button" id="paste-btn" class="btn-paste" title="Dán từ bộ nhớ tạm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Dán</span>
+            </button>
+            <button type="button" id="clear-btn" class="btn-clear hidden" title="Xóa nội dung" aria-label="Xóa nội dung">&times;</button>
+          </div>
+          <button type="submit" id="submit-btn" class="btn-submit">
+            <span class="btn-label">Lấy ảnh HD</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <p class="hero-hint">
+          Tự động tách cả nhạc nền MP3 đi kèm bài đăng Slideshow Douyin · Miễn phí 100%.
+        </p>
+
+        <div id="error-box" class="alert-error hidden" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span id="error-message"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="result-section" class="result-section hidden" aria-live="polite">
+      <div class="container">
+        <div class="result-card">
+          <div class="result-main">
+            <div class="thumb-wrap">
+              <img id="result-cover" src="" alt="Ảnh bìa album Douyin" />
+              <span id="result-badge" class="media-badge">Album</span>
+            </div>
+            <div class="result-info">
+              <div class="author-row">
+                <img id="author-avatar" class="author-avatar hidden" src="" alt="Ảnh đại diện tác giả" />
+                <div>
+                  <div id="author-name" class="author-name"></div>
+                  <div id="author-id" class="author-id"></div>
+                </div>
+              </div>
+              <h2 id="result-title" class="result-title"></h2>
+              <div id="result-stats" class="stats-row"></div>
+              <div id="download-actions" class="download-actions"></div>
+              <button type="button" id="reset-btn" class="btn-reset">← Tải album ảnh Douyin khác</button>
+            </div>
+          </div>
+          <div id="gallery-section" class="gallery-section hidden">
+            <div class="gallery-header">
+              <h3>Danh sách ảnh trong bài đăng (<span id="gallery-count">0</span> ảnh)</h3>
+              <a id="zip-download-btn" class="btn-zip hidden" href="#" download>Tải tất cả ảnh (.ZIP)</a>
+            </div>
+            <div id="gallery-grid" class="gallery-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Hướng dẫn tải album ảnh Douyin không logo</h2>
+          <p>Phù hợp để lấy ảnh đẹp, ảnh mẫu sản phẩm hoặc ảnh nền sắc nét từ Douyin.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Sao chép liên kết bài đăng ảnh</h3>
+            <p>Mở bài đăng nhiều ảnh (Slideshow) trên app Douyin → bấm <strong>Chia sẻ</strong> → chọn <strong>Sao chép liên kết</strong>.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Dán link vào SnapDouyin</h3>
+            <p>Bấm nút <strong>Dán</strong> và chọn <strong>Lấy ảnh HD</strong> — hệ thống sẽ tự tách từng tấm ảnh gốc sạch watermark.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Lưu từng ảnh hoặc tải file ZIP</h3>
+            <p>Bạn có thể bấm tải từng ảnh riêng lẻ bên dưới hoặc chọn <strong>Tải trọn bộ ảnh (.ZIP)</strong> chỉ với 1 lần nhấn.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="/">Tải Video Douyin Không Logo</a>
+        <span aria-hidden="true">·</span>
+        <a href="/tai-nhac-mp3-douyin">Tải nhạc MP3 Douyin</a>
+        <span aria-hidden="true">·</span>
+        <a href="/privacy">Chính sách bảo mật</a>
+        <span aria-hidden="true">·</span>
+        <a href="/terms">Điều khoản</a>
+        <span aria-hidden="true">·</span>
+        <a href="/dmca">DMCA</a>
+      </div>
+      <p><strong>SnapDouyin</strong> — Công cụ tải video &amp; ảnh Douyin không logo miễn phí.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
