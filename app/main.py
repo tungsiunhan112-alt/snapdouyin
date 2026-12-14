@@ -417,6 +417,8 @@ async def sitemap_xml(request: Request) -> Response:
     today = date.today().isoformat()
     pages = [
         ("/", "daily", "1.0"),
+        ("/tai-nhac-mp3-douyin", "weekly", "0.9"),
+        ("/tai-anh-douyin", "weekly", "0.9"),
         ("/privacy", "monthly", "0.4"),
         ("/terms", "monthly", "0.4"),
         ("/dmca", "monthly", "0.4"),
@@ -445,6 +447,21 @@ app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 @app.get("/")
 async def serve_index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/favicon.ico")
+async def serve_favicon() -> FileResponse:
+    return FileResponse(STATIC_DIR / "favicon.svg", media_type="image/svg+xml")
+
+
+@app.get("/tai-nhac-mp3-douyin")
+async def serve_mp3_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "tai-nhac-mp3-douyin.html")
+
+
+@app.get("/tai-anh-douyin")
+async def serve_photo_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "tai-anh-douyin.html")
 
 
 @app.get("/privacy")

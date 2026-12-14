@@ -14,17 +14,20 @@
   />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#1d63ff" />
+  <link rel="canonical" href="https://snapdouyin.vn/" />
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
 
   <!-- OpenGraph (Facebook / Zalo / Messenger) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="vi_VN" />
   <meta property="og:site_name" content="SnapDouyin" />
+  <meta property="og:url" content="https://snapdouyin.vn/" />
   <meta property="og:title" content="SnapDouyin — Tải Video Douyin Không Logo, Nhạc MP3 &amp; Ảnh HD" />
   <meta
     property="og:description"
     content="Tải video Douyin MP4 không dính logo miễn phí, tách nhạc MP3 và tải trọn bộ album ảnh Slideshow chỉ với một lần dán."
   />
-  <meta property="og:image" content="/static/og-image.jpg" />
+  <meta property="og:image" content="https://snapdouyin.vn/static/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
@@ -35,14 +38,15 @@
     name="twitter:description"
     content="Tải video Douyin MP4 không watermark, tách nhạc MP3 và tải album ảnh HD miễn phí."
   />
-  <meta name="twitter:image" content="/static/og-image.jpg" />
+  <meta name="twitter:image" content="https://snapdouyin.vn/static/og-image.jpg" />
 
-  <!-- Structured Data (Schema.org) -->
+  <!-- Structured Data (Schema.org: WebApplication + FAQPage) -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "SnapDouyin",
+      "url": "https://snapdouyin.vn/",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "All",
       "inLanguage": "vi",
@@ -52,6 +56,46 @@
         "price": "0",
         "priceCurrency": "VND"
       }
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Dán nguyên đoạn text tiếng Trung copy từ app Douyin có tải được không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Được. Bạn không cần cắt bớt chữ tiếng Trung. SnapDouyin tự động nhận diện và trích xuất liên kết v.douyin.com hoặc douyin.com trong đoạn văn bản chia sẻ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Video tải từ SnapDouyin có bị dính logo ID Douyin không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Không. SnapDouyin lấy trực tiếp luồng video gốc không watermark từ máy chủ Douyin nên video tải về hoàn toàn sạch logo và giữ chất lượng HD/Full HD."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Có hỗ trợ tải bài đăng nhiều ảnh (Slideshow) và tách nhạc MP3 từ Douyin không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Có. SnapDouyin hỗ trợ tải từng ảnh gốc độ phân giải cao, tải trọn bộ album dạng file ZIP và tách riêng nhạc nền MP3 miễn phí."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cách tải video Douyin không logo trên iPhone, Android và máy tính?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Trên iPhone (Safari), Android (Chrome) hoặc máy tính, bạn chỉ cần sao chép liên kết video trên app Douyin, mở snapdouyin.vn, dán link vào ô tìm kiếm và bấm Tải xuống."
+          }
+        }
+      ]
     }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -78,7 +122,8 @@
       </a>
 
       <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="#features">Tính năng</a>
+        <a href="/tai-nhac-mp3-douyin">Tải nhạc MP3</a>
+        <a href="/tai-anh-douyin">Tải ảnh Douyin</a>
         <a href="#guide">Hướng dẫn</a>
         <a href="#faq">Hỏi đáp</a>
       </nav>
@@ -276,6 +321,11 @@
           </details>
 
           <details class="faq-item">
+            <summary>Cách tải video Douyin không logo trên iPhone (iOS) và Android?</summary>
+            <p><strong>Trên iPhone/iPad:</strong> Mở trình duyệt <strong>Safari</strong>, truy cập <code>snapdouyin.vn</code>, dán link và bấm <strong>Tải Video Không Logo</strong> → chọn <strong>Tải về</strong>. Video sẽ nằm trong mục Tệp (Files) → bấm chia sẻ để lưu vào Ảnh.<br /><strong>Trên Android &amp; PC:</strong> Mở Chrome/Cốc Cốc, dán link và tải về — video tự động lưu vào thư mục <em>Downloads / Thư viện</em>.</p>
+          </details>
+
+          <details class="faq-item">
             <summary>Tại sao một số link Douyin không tải được?</summary>
             <p>Nếu video/bài đăng đang ở chế độ riêng tư, đã bị chủ kênh xóa, hoặc giới hạn khu vực/yêu cầu đăng nhập thì hệ thống sẽ không thể truy cập. Hãy đảm bảo video đang ở chế độ công khai.</p>
           </details>
@@ -288,6 +338,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-links">
+        <a href="/tai-nhac-mp3-douyin">Tải nhạc MP3 Douyin</a>
+        <span aria-hidden="true">·</span>
+        <a href="/tai-anh-douyin">Tải ảnh Slideshow Douyin</a>
+        <span aria-hidden="true">·</span>
         <a href="/privacy">Chính sách bảo mật</a>
         <span aria-hidden="true">·</span>
         <a href="/terms">Điều khoản sử dụng</a>
