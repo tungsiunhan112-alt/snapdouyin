@@ -421,8 +421,10 @@ async def sitemap_xml(request: Request) -> Response:
         ("/tai-nhac-mp3-douyin", "weekly", "0.9"),
         ("/tai-anh-douyin", "weekly", "0.9"),
         ("/tai-video-douyin-tren-iphone", "weekly", "0.85"),
+        ("/tai-video-douyin-tren-android", "weekly", "0.85"),
         ("/tai-video-douyin-tren-may-tinh", "weekly", "0.85"),
         ("/cach-lay-link-douyin", "weekly", "0.85"),
+        ("/sua-loi-khong-tai-duoc-video-douyin", "weekly", "0.85"),
         ("/privacy", "monthly", "0.4"),
         ("/terms", "monthly", "0.4"),
         ("/dmca", "monthly", "0.4"),
@@ -473,6 +475,11 @@ async def serve_iphone_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "tai-video-douyin-tren-iphone.html")
 
 
+@app.api_route("/tai-video-douyin-tren-android", methods=["GET", "HEAD"])
+async def serve_android_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "tai-video-douyin-tren-android.html")
+
+
 @app.api_route("/tai-video-douyin-tren-may-tinh", methods=["GET", "HEAD"])
 async def serve_pc_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "tai-video-douyin-tren-may-tinh.html")
@@ -481,6 +488,11 @@ async def serve_pc_page() -> FileResponse:
 @app.api_route("/cach-lay-link-douyin", methods=["GET", "HEAD"])
 async def serve_copy_link_page() -> FileResponse:
     return FileResponse(STATIC_DIR / "cach-lay-link-douyin.html")
+
+
+@app.api_route("/sua-loi-khong-tai-duoc-video-douyin", methods=["GET", "HEAD"])
+async def serve_troubleshoot_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "sua-loi-khong-tai-duoc-video-douyin.html")
 
 
 @app.get("/privacy")

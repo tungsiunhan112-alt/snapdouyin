@@ -1,33 +1,31 @@
-# SnapDouyin — Web Tải Video Douyin Không Logo
+# SnapDouyin — Công Cụ Tải Video Douyin Không Logo Full HD Miễn Phí
 
-Trang web tải video Douyin (抖音) không dính watermark, lấy cảm hứng từ giao diện **snaptik.vn**, xây dựng bằng **Python (FastAPI)** + **HTML/CSS/JS** thuần — đã sẵn sàng deploy lên mạng, chuẩn SEO và chống spam.
+🌐 **Website chính thức:** [https://snapdouyin.vn/](https://snapdouyin.vn/)
 
-## Tính năng chính
+**SnapDouyin** (`snapdouyin.vn`) là ứng dụng web miễn phí giúp tải video Douyin (抖音) không dính logo/watermark chất lượng Full HD, tách nhạc nền MP3 gốc và tải trọn bộ album ảnh Slideshow (`.ZIP`) — chạy mượt trên iPhone (Safari), Android (Chrome) và máy tính mà không cần cài đặt ứng dụng.
 
-1. **Tải video MP4 không logo (HD / SD)**: Tự động lấy luồng video gốc sạch watermark.
-2. **Tách nhạc nền MP3**: Tải riêng file âm thanh MP3 từ video hoặc bài đăng Douyin.
-3. **Hỗ trợ bài đăng ảnh / Slideshow (Note)**: Xem trước toàn bộ ảnh gốc, tải từng ảnh hoặc tải trọn bộ 1 click dưới dạng file `.zip`.
-4. **Tự động lọc link từ nội dung chia sẻ**: Dán nguyên đoạn text tiếng Trung copy từ app Douyin (`7.43 复制打开抖音... https://v.douyin.com/...`).
-5. **Chống spam (Rate Limit)**: Tự động giới hạn lượt gọi theo IP (hỗ trợ `CF-Connecting-IP` / `X-Forwarded-For` khi chạy sau Cloudflare/Render).
-6. **Chuẩn SEO & Pháp lý**: Tự sinh `/robots.txt`, `/sitemap.xml`, thẻ OpenGraph + `og-image.jpg`, Schema.org `WebApplication`, kèm 3 trang `/privacy`, `/terms`, `/dmca`.
+## Các công cụ & hướng dẫn trên SnapDouyin.vn
 
-## Đưa trang web lên mạng miễn phí (GitHub + Render.com)
+- 🎬 **[Tải Video Douyin Không Logo Full HD](https://snapdouyin.vn/)** — Lấy luồng video MP4 gốc sạch ID Douyin, sẵn sàng dựng CapCut / Premiere.
+- 🎵 **[Tải Nhạc MP3 Douyin](https://snapdouyin.vn/tai-nhac-mp3-douyin)** — Tách âm thanh / nhạc trend gốc từ video & bài đăng Douyin.
+- 🖼️ **[Tải Ảnh Slideshow Douyin (.ZIP)](https://snapdouyin.vn/tai-anh-douyin)** — Tải từng ảnh độ phân giải gốc hoặc gom toàn bộ album thành 1 file `.zip`.
+- 📱 **[Tải Video Douyin trên iPhone (iOS)](https://snapdouyin.vn/tai-video-douyin-tren-iphone)** — Hướng dẫn lưu trực tiếp bằng Safari không cần Phím tắt hay app ngoài.
+- 🤖 **[Tải Video Douyin trên Android](https://snapdouyin.vn/tai-video-douyin-tren-android)** — Lưu thẳng về Thư viện Ảnh trên Samsung, Xiaomi, Oppo.
+- 💻 **[Tải Video Douyin trên Máy tính (PC/Mac)](https://snapdouyin.vn/tai-video-douyin-tren-may-tinh)** — Tải nhanh qua Chrome, Cốc Cốc, Edge, Safari.
+- 🔗 **[Cách Lấy Link Video Douyin Tiếng Trung (复制链接)](https://snapdouyin.vn/cach-lay-link-douyin)** — Tự động lọc link từ đoạn văn bản chia sẻ tiếng Trung.
+- 🛠️ **[Sửa Lỗi Không Tải Được Video Douyin](https://snapdouyin.vn/sua-loi-khong-tai-duoc-video-douyin)** — Khắc phục nhanh các lỗi thường gặp.
 
-1. Tạo một repository mới trên **GitHub** và đẩy toàn bộ thư mục `snapdouyin` lên đó (file `.gitignore` đã tự bỏ qua `.venv`).
-2. Đăng nhập **https://render.com** → chọn **New +** → **Blueprint** (hoặc **Web Service**).
-3. Kết nối tới repository GitHub vừa tạo — Render sẽ tự đọc file `render.yaml` và `Dockerfile` (mặc định đặt vùng **Singapore** cho tốc độ nhanh ở Việt Nam).
-4. Đợi ~2–3 phút build xong, bạn sẽ nhận ngay link HTTPS công khai (VD: `https://snapdouyin.onrender.com`).
+## Công nghệ sử dụng
 
-### Gắn tên miền riêng & SEO Google
-1. Trên Render → vào tab **Settings** → **Custom Domains** → thêm tên miền của bạn (VD: `taidouyin.com`) và trỏ DNS theo hướng dẫn (nên dùng Cloudflare DNS miễn phí).
-2. Vào tab **Environment** trên Render, cập nhật biến `SITE_URL` thành `https://tenmiencuaban.com` để `/sitemap.xml` và `/robots.txt` dùng đúng tên miền chính thức.
-3. Đăng ký tên miền trên **Google Search Console** và gửi đường dẫn `https://tenmiencuaban.com/sitemap.xml`.
-4. Khi đã duyệt mạng quảng cáo (Adsterra, Monetag...), dán mã `<script>` quảng cáo vào vị trí `<!-- AD_SLOT_TOP -->` trong `static/index.html`.
+- **Backend**: Python 3.12 + FastAPI + Uvicorn (`app/main.py`, `app/douyin.py`)
+- **Frontend**: HTML/CSS/JS thuần, tối ưu tốc độ tải và SEO On-page (`WebSite`, `Organization`, `WebApplication`, `FAQPage` Schema)
+- **Bảo mật & Hiệu năng**: Proxy tải file theo token có thời hạn 30 phút, Rate Limit chống spam theo IP (`CF-Connecting-IP` / `X-Forwarded-For`), chạy sau Cloudflare DNS & SSL Full.
 
-## Chạy thử trên máy tính (Windows)
+## Chạy cục bộ (Local Development)
 
-```powershell
-cd C:\Users\Admin\.gemini\antigravity\scratch\snapdouyin
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```bash
+pip install -r requirements.txt
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
+
 Sau đó mở trình duyệt tại `http://127.0.0.1:8000`.
