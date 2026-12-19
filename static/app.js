@@ -84,6 +84,12 @@
       <span class="dl-tag">${escapeHtml(opt.quality || opt.ext.toUpperCase())}</span>
     `;
     a.addEventListener("click", () => {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "douyin_download", {
+          media_kind: opt.kind || opt.ext || "file",
+          quality: opt.quality || opt.ext || "unknown",
+        });
+      }
       showToast("Đang bắt đầu tải tệp xuống máy của bạn...");
     });
     return a;
