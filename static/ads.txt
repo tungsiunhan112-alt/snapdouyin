@@ -1,0 +1,5 @@
+# SnapDouyin ads.txt
+# Khi được duyệt Google AdSense / Adsterra / Monetag, dán các dòng khai báo ads.txt vào đây
+# hoặc đặt biến môi trường ADS_TXT_CONTENT trên Render Dashboard.
+# Ví dụ AdSense:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

@@ -15,6 +15,8 @@
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#1d63ff" />
   <link rel="canonical" href="https://snapdouyin.vn/tai-video-douyin-tren-android" />
+  <link rel="alternate" hreflang="vi" href="https://snapdouyin.vn/tai-video-douyin-tren-android" />
+  <link rel="alternate" hreflang="x-default" href="https://snapdouyin.vn/tai-video-douyin-tren-android" />
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
 
   <meta property="og:type" content="website" />
@@ -30,6 +32,16 @@
   <meta name="twitter:description" content="Lưu video Douyin MP4 Full HD không watermark về Samsung, Xiaomi, Oppo trực tiếp trên Chrome." />
   <meta name="twitter:image" content="https://snapdouyin.vn/static/og-image.jpg" />
 
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://snapdouyin.vn/" },
+        { "@type": "ListItem", "position": 2, "name": "Tải Video Douyin trên Android", "item": "https://snapdouyin.vn/tai-video-douyin-tren-android" }
+      ]
+    }
+  </script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -95,6 +107,16 @@
     </div>
   </header>
 
+  <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+    <div class="container">
+      <ol class="breadcrumb-list">
+        <li><a href="/">Trang chủ</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">›</li>
+        <li aria-current="page">Tải video Douyin trên Android</li>
+      </ol>
+    </div>
+  </nav>
+
   <main>
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
@@ -143,6 +165,10 @@
       </div>
     </section>
 
+    <div class="container">
+      <div class="ad-slot ad-slot-top" data-ad-slot="top" aria-label="Quảng cáo"></div>
+    </div>
+
     <section id="result-section" class="result-section hidden" aria-live="polite">
       <div class="container">
         <div class="result-card">
@@ -163,6 +189,7 @@
               <div id="result-stats" class="stats-row"></div>
               <div id="download-actions" class="download-actions"></div>
               <button type="button" id="reset-btn" class="btn-reset">← Tải video Douyin khác</button>
+              <div class="ad-slot ad-slot-result" data-ad-slot="result" aria-label="Quảng cáo"></div>
             </div>
           </div>
           <div id="gallery-section" class="gallery-section hidden">
@@ -223,12 +250,18 @@
         </div>
       </div>
     </section>
+
+    <div class="container">
+      <div class="ad-slot ad-slot-bottom" data-ad-slot="bottom" aria-label="Quảng cáo"></div>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-links">
         <a href="/">Tải Video Douyin Không Logo</a>
+        <span aria-hidden="true">·</span>
+        <a href="/tai-video-tiktok-trung-quoc-khong-logo">Tải TikTok Trung Quốc</a>
         <span aria-hidden="true">·</span>
         <a href="/tai-video-douyin-tren-iphone">Tải trên iPhone</a>
         <span aria-hidden="true">·</span>
@@ -254,5 +287,6 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   <script src="/static/app.js"></script>
+  <script src="/static/ads.js" defer></script>
 </body>
 </html>

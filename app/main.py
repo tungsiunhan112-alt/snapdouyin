@@ -16,7 +16,7 @@ from typing import Any
 import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, PlainTextResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, PlainTextResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -42,6 +42,25 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def seo_and_cache_middleware(request: Request, call_next):
+    # Redirect www.snapdouyin.vn -> snapdouyin.vn (301) to avoid duplicate SEO indexing
+    host = (request.headers.get("host") or "").split(":")[0].lower()
+    if host.startswith("www."):
+        target_host = host[4:]
+        scheme = request.headers.get("x-forwarded-proto") or request.url.scheme or "https"
+        query = f"?{request.url.query}" if request.url.query else ""
+        return RedirectResponse(
+            url=f"{scheme}://{target_host}{request.url.path}{query}",
+            status_code=301,
+        )
+
+    response = await call_next(request)
+    if request.url.path.startswith("/static/"):
+        response.headers.setdefault("Cache-Control", "public, max-age=604800")
+    return response
 
 
 @dataclass
@@ -401,6 +420,17 @@ async def api_download_zip(token: str, request: Request) -> Response:
     )
 
 
+@app.get("/ads.txt", response_class=PlainTextResponse)
+async def ads_txt() -> str:
+    env_content = os.getenv("ADS_TXT_CONTENT", "").strip()
+    if env_content:
+        return env_content + "\n"
+    ads_file = STATIC_DIR / "ads.txt"
+    if ads_file.exists():
+        return ads_file.read_text(encoding="utf-8")
+    return ""
+
+
 @app.get("/robots.txt", response_class=PlainTextResponse)
 async def robots_txt(request: Request) -> str:
     site_url = _get_site_url(request)
@@ -418,6 +448,7 @@ async def sitemap_xml(request: Request) -> Response:
     today = date.today().isoformat()
     pages = [
         ("/", "daily", "1.0"),
+        ("/tai-video-tiktok-trung-quoc-khong-logo", "weekly", "0.95"),
         ("/tai-nhac-mp3-douyin", "weekly", "0.9"),
         ("/tai-anh-douyin", "weekly", "0.9"),
         ("/tai-video-douyin-tren-iphone", "weekly", "0.85"),
@@ -458,6 +489,11 @@ async def serve_index() -> FileResponse:
 @app.get("/favicon.ico")
 async def serve_favicon() -> FileResponse:
     return FileResponse(STATIC_DIR / "favicon.svg", media_type="image/svg+xml")
+
+
+@app.api_route("/tai-video-tiktok-trung-quoc-khong-logo", methods=["GET", "HEAD"])
+async def serve_tiktok_cn_page() -> FileResponse:
+    return FileResponse(STATIC_DIR / "tai-video-tiktok-trung-quoc-khong-logo.html")
 
 
 @app.api_route("/tai-nhac-mp3-douyin", methods=["GET", "HEAD"])

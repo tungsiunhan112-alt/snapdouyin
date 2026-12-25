@@ -15,6 +15,8 @@
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#1d63ff" />
   <link rel="canonical" href="https://snapdouyin.vn/tai-anh-douyin" />
+  <link rel="alternate" hreflang="vi" href="https://snapdouyin.vn/tai-anh-douyin" />
+  <link rel="alternate" hreflang="x-default" href="https://snapdouyin.vn/tai-anh-douyin" />
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
 
   <meta property="og:type" content="website" />
@@ -22,8 +24,56 @@
   <meta property="og:site_name" content="SnapDouyin" />
   <meta property="og:url" content="https://snapdouyin.vn/tai-anh-douyin" />
   <meta property="og:title" content="Tải Ảnh &amp; Album Slideshow Douyin Không Logo HD — SnapDouyin" />
-  <meta property="og:description" content="Lưu toàn bộ ảnh gốc sắc nét không dính logo ID từ bài đăng Douyin Note/Slideshow, hỗ trợ tải trọn bộ file ZIP." />
+  <meta property="og:description" content="Lưu toàn bộ ảnh gốc sắc nét không dính logo ID từ bài đăng Douyin (TikTok Trung Quốc) Note/Slideshow, hỗ trợ tải trọn bộ file ZIP." />
   <meta property="og:image" content="https://snapdouyin.vn/static/og-image.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tải Ảnh &amp; Album Slideshow Douyin Không Logo HD — SnapDouyin" />
+  <meta name="twitter:description" content="Tải từng ảnh gốc sắc nét hoặc nén trọn bộ album ảnh Douyin không watermark thành file ZIP miễn phí." />
+  <meta name="twitter:image" content="https://snapdouyin.vn/static/og-image.jpg" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://snapdouyin.vn/" },
+        { "@type": "ListItem", "position": 2, "name": "Tải Ảnh Slideshow Douyin", "item": "https://snapdouyin.vn/tai-anh-douyin" }
+      ]
+    }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ảnh tải từ Douyin có bị mờ hay dính logo ID không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Không. SnapDouyin tải trực tiếp tệp ảnh gốc độ phân giải cao từ máy chủ Douyin nên ảnh giữ nguyên độ sắc nét và hoàn toàn sạch logo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Làm sao tải hết 10–20 ảnh trong 1 bài đăng Douyin cùng lúc?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sau khi dán link bài đăng ảnh Douyin và bấm Lấy ảnh HD, bạn chỉ cần nhấn nút Tải tất cả ảnh (.ZIP) để gom toàn bộ album vào 1 file nén duy nhất."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Có thể lấy luôn nhạc nền đi kèm bài đăng ảnh Douyin không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Có. SnapDouyin tự động tách cả file nhạc nền MP3 đi kèm bài đăng Slideshow để bạn tải về cùng với bộ ảnh."
+          }
+        }
+      ]
+    }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -56,6 +106,16 @@
       </nav>
     </div>
   </header>
+
+  <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+    <div class="container">
+      <ol class="breadcrumb-list">
+        <li><a href="/">Trang chủ</a></li>
+        <li class="breadcrumb-sep" aria-hidden="true">›</li>
+        <li aria-current="page">Tải ảnh Douyin</li>
+      </ol>
+    </div>
+  </nav>
 
   <main>
     <section class="hero">
@@ -105,6 +165,10 @@
       </div>
     </section>
 
+    <div class="container">
+      <div class="ad-slot ad-slot-top" data-ad-slot="top" aria-label="Quảng cáo"></div>
+    </div>
+
     <section id="result-section" class="result-section hidden" aria-live="polite">
       <div class="container">
         <div class="result-card">
@@ -125,6 +189,7 @@
               <div id="result-stats" class="stats-row"></div>
               <div id="download-actions" class="download-actions"></div>
               <button type="button" id="reset-btn" class="btn-reset">← Tải album ảnh Douyin khác</button>
+              <div class="ad-slot ad-slot-result" data-ad-slot="result" aria-label="Quảng cáo"></div>
             </div>
           </div>
           <div id="gallery-section" class="gallery-section hidden">
@@ -163,6 +228,32 @@
         </div>
       </div>
     </section>
+
+    <section class="section section-alt">
+      <div class="container faq-container">
+        <div class="section-head">
+          <h2>Câu hỏi thường gặp khi tải ảnh Douyin không logo</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Ảnh tải từ Douyin (TikTok Trung Quốc) có bị dính watermark hay giảm nét không?</summary>
+            <p>Không. SnapDouyin lấy trực tiếp ảnh gốc độ phân giải cao nên hoàn toàn sạch logo ID, rất phù hợp để lưu ảnh mẫu thời trang, wallpaper hoặc tư liệu thiết kế.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Làm sao lưu toàn bộ 10–20 ảnh trong 1 bài đăng cùng lúc?</summary>
+            <p>Chỉ cần dán link bài đăng ảnh rồi bấm nút <strong>Tải tất cả ảnh (.ZIP)</strong> — hệ thống tự gom toàn bộ ảnh thành 1 file nén gọn gàng.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Mình chưa biết cách copy link bài đăng ảnh trên app Douyin tiếng Trung?</summary>
+            <p>Xem hướng dẫn cực dễ hiểu trong 5 giây tại trang <a href="/cach-lay-link-douyin">Cách lấy link Douyin (复制链接)</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="ad-slot ad-slot-bottom" data-ad-slot="bottom" aria-label="Quảng cáo"></div>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -170,9 +261,21 @@
       <div class="footer-links">
         <a href="/">Tải Video Douyin Không Logo</a>
         <span aria-hidden="true">·</span>
+        <a href="/tai-video-tiktok-trung-quoc-khong-logo">Tải TikTok Trung Quốc</a>
+        <span aria-hidden="true">·</span>
         <a href="/tai-nhac-mp3-douyin">Tải nhạc MP3 Douyin</a>
         <span aria-hidden="true">·</span>
-        <a href="/privacy">Chính sách bảo mật</a>
+        <a href="/tai-video-douyin-tren-iphone">Tải trên iPhone</a>
+        <span aria-hidden="true">·</span>
+        <a href="/tai-video-douyin-tren-android">Tải trên Android</a>
+        <span aria-hidden="true">·</span>
+        <a href="/tai-video-douyin-tren-may-tinh">Tải trên Máy tính</a>
+        <span aria-hidden="true">·</span>
+        <a href="/cach-lay-link-douyin">Cách lấy link Douyin</a>
+        <span aria-hidden="true">·</span>
+        <a href="/sua-loi-khong-tai-duoc-video-douyin">Sửa lỗi tải Douyin</a>
+        <span aria-hidden="true">·</span>
+        <a href="/privacy">Bảo mật</a>
         <span aria-hidden="true">·</span>
         <a href="/terms">Điều khoản</a>
         <span aria-hidden="true">·</span>
@@ -184,5 +287,6 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   <script src="/static/app.js"></script>
+  <script src="/static/ads.js" defer></script>
 </body>
 </html>

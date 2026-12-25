@@ -7,6 +7,7 @@
 ## Các công cụ & hướng dẫn trên SnapDouyin.vn
 
 - 🎬 **[Tải Video Douyin Không Logo Full HD](https://snapdouyin.vn/)** — Lấy luồng video MP4 gốc sạch ID Douyin, sẵn sàng dựng CapCut / Premiere.
+- 🇨🇳 **[Tải Video TikTok Trung Quốc Không Logo](https://snapdouyin.vn/tai-video-tiktok-trung-quoc-khong-logo)** — Lưu video TikTok Trung Quốc (Douyin) nét HD sạch watermark không cần đăng nhập.
 - 🎵 **[Tải Nhạc MP3 Douyin](https://snapdouyin.vn/tai-nhac-mp3-douyin)** — Tách âm thanh / nhạc trend gốc từ video & bài đăng Douyin.
 - 🖼️ **[Tải Ảnh Slideshow Douyin (.ZIP)](https://snapdouyin.vn/tai-anh-douyin)** — Tải từng ảnh độ phân giải gốc hoặc gom toàn bộ album thành 1 file `.zip`.
 - 📱 **[Tải Video Douyin trên iPhone (iOS)](https://snapdouyin.vn/tai-video-douyin-tren-iphone)** — Hướng dẫn lưu trực tiếp bằng Safari không cần Phím tắt hay app ngoài.
