@@ -14,7 +14,7 @@
  */
 (() => {
   const AD_CONFIG = {
-    enabled: false,
+    enabled: true,
     showLabel: true,
     labelText: "Quảng cáo",
     globalScripts: [
@@ -22,7 +22,8 @@
       // { src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX", async: true, crossOrigin: "anonymous" }
     ],
     slots: {
-      top: "",
+      // Adsterra NativeBanner_1 (4:1 responsive, Adult ads OFF, no Popunder)
+      top: '<script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/82457cf5a64641496fff189729bf02a2"></script><div id="container-82457cf5a64641496fff189729bf02a2"></div>',
       result: "",
       bottom: "",
     },
