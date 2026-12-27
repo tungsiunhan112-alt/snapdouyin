@@ -63,6 +63,7 @@ class DouyinMediaResult:
     author_id: str
     author_avatar: str
     cover_url: str
+    cover_fallback_urls: list[str] = field(default_factory=list)
     duration_sec: int = 0
     stats: dict[str, int] = field(default_factory=dict)
     video_options: list[MediaOption] = field(default_factory=list)
@@ -240,12 +241,24 @@ def _build_result_from_iesdouyin_item(item: dict[str, Any], aweme_id: str) -> Do
     duration_ms = int(video.get("duration") or 0)
     duration_sec = duration_ms // 1000 if duration_ms > 1000 else duration_ms
 
-    cover_urls = (
-        (video.get("origin_cover") or {}).get("url_list")
-        or (video.get("cover") or {}).get("url_list")
-        or []
+    raw_cover_candidates = (
+        list((video.get("cover") or {}).get("url_list") or [])
+        + list((video.get("origin_cover") or {}).get("url_list") or [])
+        + list((video.get("dynamic_cover") or {}).get("url_list") or [])
     )
-    cover_url = cover_urls[0] if cover_urls else ""
+    deduped_covers: list[str] = []
+    for u in raw_cover_candidates:
+        if u and u not in deduped_covers:
+            deduped_covers.append(u)
+    # Prefer jpg/jpeg/webp over heic/tplv formats less widely supported in browsers
+    deduped_covers.sort(
+        key=lambda u: (
+            0 if any(ext in u.lower() for ext in (".jpeg", ".jpg", ".png")) else
+            1 if ".webp" in u.lower() else 2
+        )
+    )
+    cover_url = deduped_covers[0] if deduped_covers else ""
+    cover_fallback_urls = deduped_covers[1:6]
 
     video_options: list[MediaOption] = []
     play_urls = (video.get("play_addr") or {}).get("url_list") or []
@@ -284,6 +297,7 @@ def _build_result_from_iesdouyin_item(item: dict[str, Any], aweme_id: str) -> Do
         author_id=author_id,
         author_avatar=author_avatar,
         cover_url=cover_url,
+        cover_fallback_urls=cover_fallback_urls,
         duration_sec=duration_sec,
         stats=stats,
         video_options=video_options,
@@ -349,7 +363,11 @@ async def _parse_via_tikwm(
     author_name = author.get("nickname") or "Tác giả Douyin"
     author_id = author.get("unique_id") or ""
     author_avatar = author.get("avatar") or ""
-    cover_url = data.get("origin_cover") or data.get("cover") or ""
+    cover_url = data.get("cover") or data.get("origin_cover") or ""
+    cover_fallback_urls = [
+        u for u in (data.get("origin_cover"), data.get("cover"), data.get("ai_dynamic_cover"))
+        if isinstance(u, str) and u.startswith("http") and u != cover_url
+    ]
     duration_sec = int(data.get("duration") or 0)
 
     stats = {
@@ -435,6 +453,7 @@ async def _parse_via_tikwm(
         author_id=author_id,
         author_avatar=author_avatar,
         cover_url=cover_url,
+        cover_fallback_urls=cover_fallback_urls,
         duration_sec=duration_sec,
         stats=stats,
         video_options=video_options,

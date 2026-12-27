@@ -70,6 +70,7 @@ class TokenEntry:
     content_type: str
     created_at: float
     extra_urls: list[tuple[str, str]] | None = None  # For ZIP downloads: [(filename, url), ...]
+    fallback_urls: list[str] | None = None  # Alternate CDN URLs for image previews
 
 
 TOKEN_TTL_SECONDS = 30 * 60
@@ -159,6 +160,7 @@ def _register_token(
     filename: str,
     content_type: str,
     extra_urls: list[tuple[str, str]] | None = None,
+    fallback_urls: list[str] | None = None,
 ) -> str:
     _cleanup_tokens()
     token = secrets.token_urlsafe(18)
@@ -168,6 +170,7 @@ def _register_token(
         content_type=content_type,
         created_at=time.time(),
         extra_urls=extra_urls,
+        fallback_urls=fallback_urls,
     )
     return token
 
@@ -235,6 +238,7 @@ async def api_parse(body: ParseRequest, request: Request) -> dict[str, Any]:
             url=result.cover_url,
             filename=_safe_filename("cover", result.aweme_id, "jpg"),
             content_type="image/jpeg",
+            fallback_urls=result.cover_fallback_urls or None,
         )
         cover_proxy_url = f"/api/preview/{cover_token}"
 
@@ -303,22 +307,41 @@ async def api_preview(token: str) -> Response:
     if not entry or not entry.url:
         raise HTTPException(status_code=404, detail="Liên kết xem trước đã hết hạn.")
 
-    try:
-        async with httpx.AsyncClient(timeout=httpx.Timeout(15.0)) as client:
-            upstream = await client.get(
-                entry.url,
-                headers={"User-Agent": MOBILE_UA},
-                follow_redirects=True,
-            )
-            upstream.raise_for_status()
-            media_type = upstream.headers.get("content-type", entry.content_type)
-            return Response(
-                content=upstream.content,
-                media_type=media_type,
-                headers={"Cache-Control": "public, max-age=1800"},
-            )
-    except httpx.HTTPError as exc:
-        raise HTTPException(status_code=502, detail=f"Không thể tải ảnh xem trước: {exc}") from exc
+    candidates = [entry.url] + list(entry.fallback_urls or [])
+    header_variants = [
+        {
+            "User-Agent": MOBILE_UA,
+            "Referer": "https://www.douyin.com/",
+            "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+        },
+        {
+            "User-Agent": MOBILE_UA,
+            "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+        },
+    ]
+
+    last_error: Exception | None = None
+    async with httpx.AsyncClient(timeout=httpx.Timeout(10.0, connect=5.0)) as client:
+        for candidate_url in candidates:
+            for hdrs in header_variants:
+                try:
+                    upstream = await client.get(
+                        candidate_url,
+                        headers=hdrs,
+                        follow_redirects=True,
+                    )
+                    if upstream.status_code == 200 and upstream.content:
+                        media_type = upstream.headers.get("content-type", entry.content_type)
+                        return Response(
+                            content=upstream.content,
+                            media_type=media_type,
+                            headers={"Cache-Control": "public, max-age=1800"},
+                        )
+                except httpx.HTTPError as exc:
+                    last_error = exc
+                    break  # Network/TLS failure on this host -> try next CDN host
+
+    raise HTTPException(status_code=502, detail=f"Không thể tải ảnh xem trước: {last_error or 'upstream rejected'}")
 
 
 @app.get("/api/download/{token}")

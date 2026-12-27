@@ -321,7 +321,7 @@ body {
 
 /* Result Section */
 .result-section {
-  margin-top: -36px;
+  margin-top: 22px;
   padding-bottom: 24px;
   position: relative;
   z-index: 10;
@@ -358,9 +358,13 @@ body {
   position: relative;
   border-radius: 14px;
   overflow: hidden;
-  background: #0f172a;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
   aspect-ratio: 3 / 4;
   box-shadow: var(--shadow-sm);
+}
+
+.thumb-wrap.thumb-fallback img {
+  opacity: 0;
 }
 
 .thumb-wrap img {

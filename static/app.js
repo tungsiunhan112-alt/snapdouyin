@@ -105,6 +105,11 @@
 
   function renderResult(data) {
     // Cover & badge
+    const thumbWrap = resultCover.parentElement;
+    if (thumbWrap) thumbWrap.classList.remove("thumb-fallback");
+    resultCover.onerror = () => {
+      if (thumbWrap) thumbWrap.classList.add("thumb-fallback");
+    };
     resultCover.src = data.cover_url || "";
     resultCover.alt = data.title || "Ảnh bìa Douyin";
 
